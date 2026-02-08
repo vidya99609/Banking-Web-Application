@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <title>Customer Management</title>
+
+  <style>
+    /* ===== Global Background ===== */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        linear-gradient(120deg, rgba(0,51,102,0.85), rgba(0,90,167,0.85)),
+        url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: linear-gradient(270deg, #00264d, #005aa7, #00264d);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: #ffcc00 !important;
+    }
+
+    /* ===== Page Title ===== */
+    .page-title {
+      text-align: center;
+      margin: 40px 0 20px;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ===== Card Styling ===== */
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: none;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #003366, #005aa7);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .card-body {
+      padding: 30px;
+    }
+
+    /* ===== Image Styling ===== */
+    .customer-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #005aa7, #003366);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+    }
+
+    .btn-warning {
+      border-radius: 20px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/home}">CanaraBank</a>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/services}">Services</a></li>
+      </ul>
+
+      <button onclick="window.location.href='/logout'" class="btn btn-warning">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Content ===== -->
+<h1 class="page-title">Customer Management</h1>
+
+<div class="card text-center">
+  <div class="card-header">
+    Customer Services
+  </div>
+
+  <div class="card-body">
+    
+    <h5 class="card-title">View Customer Information</h5>
+    <img
+      src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b5"
+      alt="Customer Management"
+      class="customer-img">
+
+    <a th:href="@{/viewInfo}" class="btn btn-primary">More Details </a>
+  </div>
+
+  <div class="card-footer text-muted">
+    Canara Bank © 2026
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Loan Management</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ================== GLOBAL BACKGROUND ================== */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      position: relative;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc")
+                  center / cover no-repeat;
+      z-index: -2;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        -45deg,
+        rgba(0,40,85,0.65),
+        rgba(0,85,60,0.65),
+        rgba(85,40,0,0.65),
+        rgba(0,40,85,0.65)
+      );
+      background-size: 400% 400%;
+      animation: gradientMove 18s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ================== NAVBAR ================== */
+    .navbar {
+      background: linear-gradient(270deg, #003366, #005aa7, #003366);
+      background-size: 300% 300%;
+      animation: navbarGradient 6s ease infinite;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    @keyframes navbarGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: #ffcc00 !important;
+    }
+
+    .navbar-toggler {
+      border-color: #fff;
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    /* ================== CONTENT ================== */
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin: 40px 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .cards-wrapper {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+
+    .card img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-title {
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================== NAVBAR ================== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/home}">CanaraBank</a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/services}">Services</a></li>
+      </ul>
+
+      <button onclick="location.href='/logout'" class="btn btn-warning fw-bold">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================== PAGE TITLE ================== -->
+<h1>Loan Management</h1>
+
+<!-- ================== CARDS ================== -->
+<div class="container cards-wrapper">
+  <div class="row justify-content-center">
+
+    <div class="col-md-6 col-lg-5 mb-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1589758438368-0ad531db3366"
+             alt="Apply Loan" class="card-img-top">
+        <div class="card-body text-center">
+          <h5 class="card-title">Apply For Loan</h5>
+          <p class="card-text">
+            Apply easily for home, education, or personal loans.
+          </p>
+          <a th:href="@{/loanForm}" class="btn btn-primary px-4">
+            Apply Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5 mb-4">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d"
+             alt="Loan Status" class="card-img-top">
+        <div class="card-body text-center">
+          <h5 class="card-title">Check Loan Status</h5>
+          <p class="card-text">
+            Track your loan approval and payment status.
+          </p>
+          <a th:href="@{/verifyLoanId}" class="btn btn-primary px-4">
+            Check Status
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

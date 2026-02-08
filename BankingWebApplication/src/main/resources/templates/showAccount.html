@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<title>Account Details</title>
+
+<style>
+/* ===== Background Animation ===== */
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc");
+  background-size: cover;
+  background-position: center;
+  animation: zoomBackground 20s ease-in-out infinite alternate;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes zoomBackground {
+  from { background-size: 100%; }
+  to { background-size: 115%; }
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: rgba(13, 71, 161, 0.95);
+}
+
+.navbar-brand,
+.nav-link {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+.nav-link.active {
+  border-bottom: 3px solid #ffc107;
+}
+
+/* ===== Page Title ===== */
+.page-title {
+  margin: 40px auto;
+  padding: 18px;
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
+  color: white;
+  text-align: center;
+  border-radius: 15px;
+  width: 60%;
+  animation: fadeDown 1.5s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Table Card (Glassmorphism) ===== */
+.table-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Table ===== */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
+  color: white;
+}
+
+.table th,
+.table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #e3f2fd;
+}
+
+.table tbody tr:hover {
+  background-color: #bbdefb;
+  transform: scale(1.01);
+  transition: 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/home}">CanaraBank</a>
+
+    <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link active" th:href="@{/services}">Services</a></li>
+      </ul>
+
+      <button onclick="window.location.href='/logout'" class="btn btn-warning fw-bold">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h1 class="page-title">Account Details</h1>
+
+  <div class="table-card">
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th>Sr.No</th>
+          <th>Account Number</th>
+          <th>Holder Name</th>
+          <th>Age</th>
+          <th>Address</th>
+          <th>Aadhar Number</th>
+          <th>Balance (₹)</th>
+          <th>Gender</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="data, stat : ${acdata}">
+          <td th:text="${stat.count}"></td>
+          <td th:text="${data.acnum}"></td>
+          <td th:text="${data.acholdername}"></td>
+          <td th:text="${data.acholderage}"></td>
+          <td th:text="${data.acholderaddress}"></td>
+          <td th:text="${data.acholderaadharnum}"></td>
+          <td th:text="${data.acbalance}"></td>
+          <td th:text="${data.acholdergender}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

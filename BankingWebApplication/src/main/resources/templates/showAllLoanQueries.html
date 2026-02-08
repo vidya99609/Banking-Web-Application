@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Show Loan Queries</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* ===== Body & Animated Gradient Background ===== */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background: linear-gradient(-45deg, #1e3c72, #2a5298, #1e3c72, #6dd5ed);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: 0;
+      background-color: #ffcc00;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffcc00 !important;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Buttons & Inputs ===== */
+    .form-control {
+      border-radius: 20px;
+    }
+
+    .btn-warning {
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ===== Page Heading ===== */
+    h1 {
+      text-align: center;
+      margin-top: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    /* ===== Table Styling ===== */
+    .table-container {
+      padding: 2rem;
+      overflow-x: auto;
+    }
+
+    table {
+      border-radius: 12px;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    th {
+      background: rgba(0,0,0,0.8) !important;
+    }
+
+    td, th {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.01);
+      transition: all 0.2s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/homeAdmin}">Admin Panel | CanaraBank</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" th:href="@{/homeAdmin}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/services}">Services</a></li>
+        </ul>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search">
+          <button type="button" onclick="window.location.href='/logout'" class="btn btn-warning">Logout</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <h1>All Loan Queries</h1>
+
+  <div class="table-container">
+    <table class="table table-bordered table-hover table-dark">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">LoanID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Mobile</th>
+          <th scope="col">Account No</th>
+          <th scope="col">Age</th>
+          <th scope="col">Address</th>
+          <th scope="col">Aadhar</th>
+          <th scope="col">Loan Type</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Tenure</th>
+          <th scope="col">Loan Status</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="ln : ${lnlist}">
+          <td th:text="${ln.loanId}"></td>
+          <td th:text="${ln.name}"></td>
+          <td th:text="${ln.email}"></td>
+          <td th:text="${ln.mobile}"></td>
+          <td th:text="${ln.accountNo}"></td>
+          <td th:text="${ln.age}"></td>
+          <td th:text="${ln.address}"></td>
+          <td th:text="${ln.aadhar}"></td>
+          <td th:text="${ln.loantype}"></td>
+          <td th:text="${ln.loanamount}"></td>
+          <td th:text="${ln.tenure}"></td>
+          <td th:text="${ln.loanStatus}"></td>
+          <td>
+            <a th:href="@{/approve/{lnid}(lnid=${ln.loanId})}" class="text-success me-2">
+              <i class="fas fa-thumbs-up"></i>
+            </a>
+            <a th:href="@{/disapprove/{lnid}(lnid=${ln.loanId})}" class="text-danger">
+              <i class="fas fa-thumbs-down"></i>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

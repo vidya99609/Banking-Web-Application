@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Not Found</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ===== Body Background ===== */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        linear-gradient(120deg, rgba(0,40,85,0.75), rgba(0,90,167,0.75)),
+        url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: fadeInPage 1.2s ease-in-out;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: linear-gradient(270deg, #003366, #005aa7, #003366);
+      background-size: 300% 300%;
+      animation: navbarFlow 6s ease infinite;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: #ffcc00 !important;
+    }
+
+    /* ===== Message Card ===== */
+    .message-container {
+      height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .message-card {
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(8px);
+      padding: 3rem 2.5rem;
+      border-radius: 18px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      animation: slidePulse 1.6s ease;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .message-card h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ffcc00;
+    }
+
+    .message-card p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .btn-home {
+      margin-top: 1.5rem;
+      border-radius: 25px;
+      padding: 0.5rem 1.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-home:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    /* ===== Animations ===== */
+    @keyframes navbarFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Unique animation */
+    @keyframes slidePulse {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" th:href="@{/home}">CanaraBank</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/services}">Services</a></li>
+      </ul>
+
+      <button type="button"
+              onclick="window.location.href='/logout'"
+              class="btn btn-warning btn-home">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Message ===== -->
+<div class="message-container">
+  <div class="message-card">
+    <h1>Account Not Found</h1>
+    <p>
+      The account number you entered does not exist or may have been removed.
+      Please check the details and try again.
+    </p>
+    <a th:href="@{/services}" class="btn btn-warning btn-home">Go Back Home</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

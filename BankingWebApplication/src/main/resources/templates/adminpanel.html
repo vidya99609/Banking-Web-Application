@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel | CanaraBank</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ===== Body & Background ===== */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+
+      /* Background image + gradient overlay */
+      background:
+        linear-gradient(rgba(0, 40, 85, 0.7), rgba(0, 40, 85, 0.7)),
+        url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1600&q=80") no-repeat center center fixed;
+      background-size: cover;
+
+      animation: pageFade 1.2s ease-in-out;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 40, 85, 0.65), rgba(0, 40, 85, 0.65)),
+        url("https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1600&q=80") no-repeat center center;
+      background-size: 110%;
+      z-index: -1;
+      animation: bgZoom 18s ease-in-out infinite alternate;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: linear-gradient(270deg, #003366, #005aa7, #003366);
+      background-size: 300% 300%;
+      animation: navbarGradient 6s ease infinite;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: 0;
+      background-color: #ffcc00;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffcc00 !important;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Buttons & Inputs ===== */
+    .form-control {
+      border-radius: 20px;
+    }
+
+    .btn-warning {
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-warning:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ===== Dashboard Cards ===== */
+    .dashboard {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      border-radius: 15px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .card h5 {
+      font-weight: 600;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes navbarGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bgZoom {
+      from { background-size: 110%; }
+      to { background-size: 125%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/homeAdmin}">Admin Panel | CanaraBank</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" th:href="@{/loanQueries}">LoanQueries</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/aboutus}">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/services}">Services</a></li>
+        </ul>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search">
+          <button type="button" onclick="window.location.href='/logout'" class="btn btn-warning">Logout</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Dashboard Cards ===== -->
+  <div class="dashboard container">
+    <div class="card p-4">
+      <h5>Users</h5>
+      <p>Manage all registered users</p>
+    </div>
+    <div class="card p-4">
+      <h5>Stores</h5>
+      <p>View and manage store information</p>
+    </div>
+    <div class="card p-4">
+      <h5>Analytics</h5>
+      <p>View dashboard statistics</p>
+    </div>
+    <div class="card p-4">
+      <h5>Settings</h5>
+      <p>Update system configurations</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
